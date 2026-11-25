@@ -78,7 +78,8 @@ packages run the same script (`bin/parley-servers-setup --help`).
 `parley-mail` is the mail suite's launcher (`LauncherMain`, in parley-mail-admin's server jar) running the mail servers that
 `parley.servers` lists in `/etc/parley/parley-mail.properties`: `smtp`, `submission`,
 `submissions`, `imap`, `imaps`, `pop3`, `pop3s`, `ftp` and `ftps`, in one process, serving one mail
-store. Each runs on its standard port unless its file sets another; to turn one off, leave it out
+store. Each runs on its standard port unless its file sets another; a new system runs none (`parley.servers` is empty, and the service waits): none can work before the first administrator
+is made in parley-mail-admin, who turns each one on; to turn one off, leave it out
 of `parley.servers` (parley-mail-admin's Dashboard does it: Turn on, Turn off). The implicit TLS ones
 (`submissions`, `imaps`, `pop3s`, `ftps`) are skipped with a warning until there is a key store
 (`parley.mail.tls.keyStore`). Each server stands alone: one that can't start is shown as failed (with why) on the
