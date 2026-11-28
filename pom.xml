@@ -105,6 +105,7 @@
     <module>../parley-fsh-studio</module>
     <module>../parley-fshdb</module>
     <module>../parley-fsh-scribe</module>
+    <module>../parley-fsh-vi</module>
 
     <!-- The BOM lists the modules above, so it comes last -->
     <module>../parley-bom</module>
