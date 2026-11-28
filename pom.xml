@@ -49,6 +49,7 @@
     <!-- Logo, icons and mascot -->
     <module>../parley-brand</module>
 
+    <module>../parley-logging</module>
     <!-- Core, I/O and network -->
     <module>../parley-core</module>
     <!-- ParleyLogger and its System.LoggerFinder, for applications -->
@@ -103,6 +104,7 @@
     <module>../parley-files-viewer-tui</module>
     <module>../parley-fsh-studio</module>
     <module>../parley-fshdb</module>
+    <module>../parley-fsh-scribe</module>
 
     <!-- The BOM lists the modules above, so it comes last -->
     <module>../parley-bom</module>

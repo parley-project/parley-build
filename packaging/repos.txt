@@ -45,4 +45,5 @@ parley-files-viewer-tui       parley-files-viewer-tui       release-2.0.0
 parley-fsh-debug              parley-fsh-debug              release-2.0.0
 parley-fsh-studio             parley-fsh-studio             release-2.0.0
 parley-fshdb                  parley-fshdb                  release-2.0.0
+parley-fsh-scribe             parley-fsh-scribe             release-2.0.0
 parley-bom                    parley-bom                    release-2.0.0
