@@ -607,6 +607,29 @@ package_installer() {
 
 # The servers' jars in DIR/lib (each server module's, EXTRA_MODULES', and what they need), and
 # SERVERS_FOUND: the servers whose main class has a main method (a server without one is left out)
+# The servers' logging: Logback, with the bridge that hands System.Logger (what every Parley object
+# logs through) to it. The versions are pinned here; slf4j-api is the one the other jars use.
+LOGBACK_VERSION=1.5.18
+SLF4J_VERSION=2.0.19
+stage_logback() { # DIR
+	local lib=$1/lib tmp=$work/logback-deps
+	[ $platform = windows ] && lib=$(cygpath -w "$lib")
+	rm -rf "$tmp"; mkdir -p "$tmp"
+	cat > "$tmp/pom.xml" <<POM
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<groupId>us.bringardner.parley</groupId><artifactId>logback-deps</artifactId><version>1</version>
+<dependencyManagement><dependencies>
+<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>$SLF4J_VERSION</version></dependency>
+</dependencies></dependencyManagement>
+<dependencies>
+<dependency><groupId>ch.qos.logback</groupId><artifactId>logback-classic</artifactId><version>$LOGBACK_VERSION</version></dependency>
+<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-jdk-platform-logging</artifactId><version>$SLF4J_VERSION</version></dependency>
+</dependencies></project>
+POM
+	(cd "$tmp" && "$mvn_cmd" -B -q dependency:copy-dependencies -DincludeScope=runtime \
+		-DoutputDirectory="$lib" < /dev/null)
+}
+
 stage_servers() { # DIR
 	local dir=$1 n mod main prop m keep_module=$MODULE
 	SERVERS_FOUND=""
@@ -630,6 +653,7 @@ stage_servers() { # DIR
 		fi
 	done <<< "$SERVERS"
 	MODULE=$keep_module
+	stage_logback "$dir"
 	mkdir -p "$dir/bin"
 	cp "$here/servers/parley-servers-setup" "$here/servers/parley-health" "$dir/bin/"
 	chmod 755 "$dir/bin/parley-servers-setup" "$dir/bin/parley-health"
@@ -651,6 +675,7 @@ write_server_launchers() { # DIR
 # The Parley $n server ($full), run until it is stopped (systemd: parley-$n.service).
 # Its settings: /etc/parley/parley-$n.properties (or beside the file PARLEY_CONF names), and
 # -Dname=value arguments; its Java options: parley-$n.jvm there, one per line, when it is there.
+# Its log: Logback, configured in logback.xml there (its file: parley-$n.log in the logs folder).
 # Java: the runtime beside lib, else JAVA_HOME's, else the java on PATH.
 self=\$0
 while [ -L "\$self" ]; do
@@ -672,9 +697,11 @@ conf=/etc/parley
 [ -n "\$PARLEY_CONF" ] && conf=\$(dirname "\$PARLEY_CONF")
 settings=""
 [ -f "\$conf/parley-$n.properties" ] && settings="-D$prop=\$conf/parley-$n.properties"
+logging=""
+[ -f "\$conf/logback.xml" ] && logging="-Dlogback.configurationFile=\$conf/logback.xml -DPARLEY_SERVER=$n"
 options=""
 [ -f "\$conf/parley-$n.jvm" ] && options="@\$conf/parley-$n.jvm"
-exec "\$java" $JAVA_OPTIONS \$options \$JAVA_OPTS \$settings -cp "\$home/lib/*" $main "\$@"
+exec "\$java" $JAVA_OPTIONS \$logging \$options \$JAVA_OPTS \$settings -cp "\$home/lib/*" $main "\$@"
 SH
 		chmod 755 "$dir/bin/parley-$n"
 	done <<< "$SERVERS"
@@ -704,6 +731,9 @@ write_server_files() { # ETC-PARLEY-DIR UNIT-DIR [LAUNCHD-DIR]
 				"$here/servers/parley-servers.plist.in" > "$launchd/us.bringardner.parley.$n.plist"
 		fi
 	done <<< "$SERVERS"
+	# (the logging every server shares: Logback's settings)
+	cp "$here/servers/logback.xml" "$etc/"
+	SERVER_FILES="$SERVER_FILES logback.xml"
 	# (the health check: bin/parley-health, its settings, and on systemd a timer that runs it)
 	cp "$here/servers/parley-health.properties" "$etc/"
 	SERVER_FILES="$SERVER_FILES parley-health.properties"

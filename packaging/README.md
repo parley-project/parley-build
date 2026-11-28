@@ -92,6 +92,7 @@ store; logins need TLS). They and the separate `parley-ftp` service both want po
 | `parley-mail.properties` | What the mail servers share: `parley.servers`, the mail root, the users file, the TLS key store, logging; and where parley-mail-admin finds them |
 | `parley-smtp.properties`, `parley-imap.properties`, `parley-pop3.properties`, `parley-mail-ftp.properties` | Each protocol's own settings, read after the shared file |
 | `users.txt`, `aliases.txt` | The users and the SMTP aliases (the queue's `aliases` names the file) |
+| `logback.xml` | The servers' logging (Logback): the level, the log file's rotation and its line; each server writes `parley-NAME.log` in the logs folder |
 | `parley-mail.jvm` | Java options (a `java @argfile`): JMX on `127.0.0.1:9010` with a password |
 | `jmx/` | The JMX password files, made at install with a new password: `jmxremote.password` (the service's account only), `jmxremote.access`, `admin.password` (for parley-mail-admin) |
 | `parley-dns.properties`, `parley-dns.jvm` | The DNS server's settings (recursion off; dynamic updates only with `dns/admin.key`) and Java options: JMX on `127.0.0.1:9011`, with the same password |

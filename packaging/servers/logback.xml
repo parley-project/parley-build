@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Parley servers' logging (Logback). Parley's objects log through the JDK's System.Logger and
+     slf4j-jdk-platform-logging hands that to Logback. A server's launcher (bin/parley-NAME) names this
+     file and the server's name (-DPARLEY_SERVER=NAME), so its log file is parley-NAME.log. A line is
+     "time [thread] LEVEL logger - message", which parley-mail-admin's Logs page shows.
+     Levels: change one here and it is read again within a minute. A Parley class's logger is its
+     class name, so <logger name="us.bringardner.parley.smtp" level="DEBUG"/> is every SMTP class. -->
+<configuration scan="true" scanPeriod="60 seconds">
+	<property name="logFile" value="/var/log/parley/parley-${PARLEY_SERVER:-servers}.log"/>
+	<appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${logFile}</file>
+		<append>true</append>
+		<rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+			<fileNamePattern>${logFile}.%i</fileNamePattern>
+			<minIndex>1</minIndex>
+			<maxIndex>5</maxIndex>
+		</rollingPolicy>
+		<triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+			<maxFileSize>10MB</maxFileSize>
+		</triggeringPolicy>
+		<encoder>
+			<pattern>%d{MM-dd-yyyy HH:mm:ss.SSS} [%thread] %level %logger - %msg%n</pattern>
+		</encoder>
+	</appender>
+	<root level="INFO">
+		<appender-ref ref="FILE"/>
+	</root>
+</configuration>
