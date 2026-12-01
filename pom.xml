@@ -66,6 +66,7 @@
     <!-- Protocols -->
     <module>../parley-ftp</module>
     <module>../parley-ssh</module>
+    <module>../parley-nfs</module>
 
     <!-- Mail -->
     <module>../parley-mail</module>
@@ -82,6 +83,8 @@
     <module>../parley-files-jdbc</module>
     <module>../parley-files-archive</module>
     <module>../parley-files-webdav</module>
+    <module>../parley-files-nfs</module>
+    <module>../parley-files-vfs</module>
     <module>../parley-credentials-keychain</module>
 
     <!-- File UI components -->
