@@ -21,6 +21,7 @@ parley-dns                    parley-dns                    release-2.0.0
 parley-files                  parley-files                  release-2.0.0
 parley-ftp                    parley-ftp                    release-2.0.0
 parley-ssh                    parley-ssh                    release-2.0.0
+parley-nfs                    parley-nfs                    release-2.0.0
 parley-mail                   parley-mail                   release-2.0.0
 parley-pop3                   parley-pop3                   release-2.0.0
 parley-imap                   parley-imap                   release-2.0.0
@@ -34,6 +35,8 @@ parley-files-sftp-mina        parley-files-sftp-mina        release-2.0.0
 parley-files-sftp-parley-ssh  parley-files-sftp-parley-ssh  release-2.0.0
 parley-files-jdbc             parley-files-jdbc             release-2.0.0
 parley-files-webdav           parley-files-webdav           release-2.0.0
+parley-files-nfs              parley-files-nfs              release-2.0.0
+parley-files-vfs              parley-files-vfs              release-2.0.0
 parley-credentials-keychain   parley-credentials-keychain   release-2.0.0
 parley-files-swing            parley-files-swing            release-2.0.0
 parley-dap                    parley-dap                    release-2.0.0
