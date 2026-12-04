@@ -101,6 +101,8 @@
     <module>../parley-fsh-loupe</module>
     <!-- Running and debugging fsh scripts, with no user interface: Fsh Studio and fshdb are built on it -->
     <module>../parley-fsh-debug</module>
+    <!-- The Debug Adapter Protocol for fsh scripts (adapter and client): Fsh Studio and fshdb are built on it -->
+    <module>../parley-fsh-dap</module>
 
     <!-- Applications -->
     <module>../parley-files-viewer</module>
