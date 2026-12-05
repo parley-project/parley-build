@@ -49,6 +49,10 @@
     <!-- Logo, icons and mascot -->
     <module>../parley-brand</module>
 
+    <!-- JSON: the API (shaped like JEP 540) and our implementation -->
+    <module>../parley-json-api</module>
+    <module>../parley-json</module>
+
     <module>../parley-logging</module>
     <!-- Core, I/O and network -->
     <module>../parley-core</module>
