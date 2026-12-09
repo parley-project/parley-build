@@ -29,6 +29,7 @@ parley-pop3                   parley-pop3                   release-2.0.0
 parley-imap                   parley-imap                   release-2.0.0
 parley-smtp                   parley-smtp                   release-2.0.0
 parley-mail-admin             parley-mail-admin             release-2.0.0
+parley-mail-web               parley-mail-web               release-2.0.0
 parley-files-archive          parley-files-archive          release-2.0.0
 parley-files-ftp              parley-files-ftp              release-2.0.0
 parley-files-sftp             parley-files-sftp             release-2.0.0

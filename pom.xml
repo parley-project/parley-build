@@ -132,5 +132,17 @@
         <module>../parley-mail-admin</module>
       </modules>
     </profile>
+    <!-- The web mail (a war), when its folder is there -->
+    <profile>
+      <id>parley-mail-web</id>
+      <activation>
+        <file>
+          <exists>${project.basedir}/../parley-mail-web/pom.xml</exists>
+        </file>
+      </activation>
+      <modules>
+        <module>../parley-mail-web</module>
+      </modules>
+    </profile>
   </profiles>
 </project>
