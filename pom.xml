@@ -42,6 +42,9 @@
     <!-- Parent -->
     <module>../parley-parent</module>
 
+    <!-- Creates and checks the tables of a database from a DDL script (the database user registry uses it) -->
+    <module>../parley-jdbc-schema</module>
+
     <!-- parley-launcher, and the Maven plugin that writes each program's launcher list: fsh and the
          Lanterna browser plugin run it as they are built (the reactor builds it before them) -->
     <module>../parley-launcher</module>
@@ -61,6 +64,8 @@
     <module>../parley-term</module>
     <!-- Identity and access management (depends only on parley-core; parley-net uses it) -->
     <module>../parley-iam</module>
+    <!-- The user registry of parley-iam kept in a relational database -->
+    <module>../parley-iam-registry-jdbc</module>
     <module>../parley-net</module>
     <module>../parley-dns</module>
 

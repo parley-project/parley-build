@@ -9,6 +9,7 @@
 # (its "branches" input: FOLDER=BRANCH ...), to build a branch before it is merged.
 swing-widgets                 swing-widgets                 release-2.0.0
 parley-parent                 parley-parent                 release-2.0.0
+parley-jdbc-schema            parley-jdbc-schema            release-2.0.0
 parley-launcher               parley-launcher               release-2.0.0
 parley-brand                  parley-brand                  release-2.0.0
 parley-core                   parley-core                   release-2.0.0
@@ -18,6 +19,7 @@ parley-logging                parley-logging                release-2.0.0
 parley-io                     parley-io                     release-2.0.0
 parley-term                   parley-term                   release-2.0.0
 parley-iam                    parley-iam                    release-2.0.0
+parley-iam-registry-jdbc     parley-iam-registry-jdbc      release-2.0.0
 parley-net                    parley-net                    release-2.0.0
 parley-dns                    parley-dns                    release-2.0.0
 parley-files                  parley-files                  release-2.0.0
