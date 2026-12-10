@@ -7,3 +7,4 @@ target/
 /.settings
 *.prefs
 /.settings
+.go.swp
