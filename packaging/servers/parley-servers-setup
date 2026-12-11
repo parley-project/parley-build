@@ -44,7 +44,8 @@
 #   --create-account  make the account and group when they don't exist (Linux: useradd)
 #   --hostname NAME   the mail servers' name (the PTR record of the server's address): the queue's
 #                     hostname and each SMTP server's (smtp, submission, submissions)
-#   --domains LIST    the local mail domains, comma separated (the queue's domains)
+#   --domains LIST    the mail domains, comma separated: only for the DNS server's zone (the local
+#                     domains are domains of the user registry, made on parley-mail-admin's Domains page)
 #   --dns-domain D    the DNS server's primary domain (default: the first of --domains)
 #   --address ADDR    the server's public IPv4 address, for the A record of --hostname in that
 #                     zone (when the name is in the domain)
@@ -303,9 +304,11 @@ queue_settings() {
 	echo "# The mail queue's own settings, read by every SMTP server that uses it when it starts;"
 	echo "# every setting is in parley-smtp's README (\"Queue settings\")."
 	echo
-	echo "# Required (no default): the name the queue gives other servers, and the local domains"
+	echo "# The local domains are not a setting: they are the domains in the user registry"
+	echo "# (parley-mail-admin's Domains page makes them)."
+	echo
+	echo "# Required (no default): the name the queue gives other servers"
 	echo "hostname="
-	echo "domains="
 	echo
 	echo "# alias: member, member ...; parley-mail-admin's Aliases page edits it"
 	echo "aliases=$conf/aliases.txt"
@@ -365,7 +368,7 @@ if [ -f "$R$conf/parley-mail.properties" ] && [ "$remote" = yes ]; then
 		queue_settings > "$tmp/queue"
 		if out=$("$java" -cp "$home/lib/*" us.bringardner.parley.mail.admin.server.StoreSetup \
 				--settings "$conf/parley-mail.properties" --store-template "$tmp/store" --queue-template "$tmp/queue" \
-				--fill "hostname=$hostname" --fill "domains=$domains" --require hostname --require domains 2>&1); then
+				--fill "hostname=$hostname" --require hostname 2>&1); then
 			printf '%s\n' "$out" | while IFS= read -r line; do
 				case $line in made*|set*) echo "  $line" ;; esac
 			done
@@ -402,7 +405,6 @@ elif [ -f "$R$conf/parley-mail.properties" ]; then
 	own "$user:$group" "$R$queue/queue.properties"
 	chmod 664 "$R$queue/queue.properties"
 	fill hostname "$hostname" "$R$queue/queue.properties" "$queue/queue.properties"
-	fill domains "$domains" "$R$queue/queue.properties" "$queue/queue.properties"
 fi
 # (each SMTP server's hostname, wherever the store is)
 if [ -f "$R$conf/parley-mail.properties" ] && [ -f "$R$conf/parley-smtp.properties" ]; then
@@ -483,5 +485,5 @@ if [ -n "$dns_todo" ]; then
 fi
 if [ -n "$todo" ]; then
 	echo "parley-servers-setup: the mail servers won't start until these are set (or run it again"
-	echo "  with --hostname NAME --domains LIST):$todo"
+	echo "  with --hostname NAME):$todo"
 fi
