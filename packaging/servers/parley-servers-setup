@@ -167,7 +167,7 @@ if [ -d "$home/etc/parley" ]; then
 	done
 fi
 # (the mail servers' files: parley-mail-admin, in the group, edits them)
-for f in parley-mail.properties parley-smtp.properties parley-imap.properties parley-pop3.properties parley-mail-ftp.properties aliases.txt parley-mail.jvm; do
+for f in parley-mail.properties parley-smtp.properties parley-imap.properties parley-pop3.properties parley-mail-ftp.properties parley-mail.jvm; do
 	[ -f "$R$conf/$f" ] || continue
 	own "root:$group" "$R$conf/$f"
 	chmod 664 "$R$conf/$f"
@@ -310,9 +310,6 @@ queue_settings() {
 	echo "# Required (no default): the name the queue gives other servers"
 	echo "hostname="
 	echo
-	echo "# alias: member, member ...; parley-mail-admin's Aliases page edits it"
-	echo "aliases=$conf/aliases.txt"
-	echo
 	echo "# A smart host (smartHost.password names where the password is kept: @keychain:..., @file:..., @env:...)"
 	echo "#smartHost=smtp.example.net"
 	echo "#smartHost.port=587"
@@ -325,8 +322,8 @@ queue_settings() {
 	echo "#delayWarning=4h"
 	echo "#maxAge=5d"
 	echo
-	echo "# DKIM signing keys: domain:selector:keyfile, comma separated"
-	echo "#dkim.keys="
+	echo "# (aliases, DKIM keys and the primary domain are not settings: they are attributes of the users and"
+	echo "# domains in the user registry, which parley-mail-admin's Aliases and Domains pages edit)"
 	echo
 	echo "# Spam: which provider checks mail, and its settings, are the SMTP server's own (parley.mail.smtp.spam.* in"
 	echo "# parley-smtp.properties). Here only the per-domain overrides, which belong to the queue's domains:"

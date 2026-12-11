@@ -1,5 +1,0 @@
-# The SMTP aliases (aliases in the mail queue's queue.properties):
-#   alias: member, member ...
-# e.g.  postmaster: tony
-#       sales@example.com: tony, jose@example.org
-# parley-mail-admin's Aliases page edits this file.

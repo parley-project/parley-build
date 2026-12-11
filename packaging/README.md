@@ -91,7 +91,7 @@ store; logins need TLS). They and the separate `parley-ftp` service both want po
 |---|---|
 | `parley-mail.properties` | What the mail servers share: `parley.servers`, the mail root, the users file, the TLS key store, logging; and where parley-mail-admin finds them |
 | `parley-smtp.properties`, `parley-imap.properties`, `parley-pop3.properties`, `parley-mail-ftp.properties` | Each protocol's own settings, read after the shared file |
-| `users.txt`, `aliases.txt` | The users and the SMTP aliases (the queue's `aliases` names the file) |
+| `users.txt` | The users, groups and domains, with their aliases, forwards and DKIM keys as attributes |
 | `logback.xml` | The servers' logging (Logback): the level, the log file's rotation and its line; each server writes `parley-NAME.log` in the logs folder |
 | `parley-mail.jvm` | Java options (a `java @argfile`): JMX on `127.0.0.1:9010` with a password |
 | `jmx/` | The JMX password files, made at install with a new password: `jmxremote.password` (the service's account only), `jmxremote.access`, `admin.password` (for parley-mail-admin) |
@@ -112,7 +112,7 @@ about them (parley-mail's and parley-smtp's READMEs); `parley-servers-setup` mak
 | `/var/lib/parley/mail/` | |
 |---|---|
 | `.parley-store.properties` | The store's: `sharing=host`, since the service's servers are several servers on one store |
-| `.smtp-queue/queue.properties` | The queue's (shared by `smtp`, `submission` and `submissions`): `hostname` and `domains` (both required), the aliases file, the smart host, DKIM keys |
+| `.smtp-queue/queue.properties` | The queue's (shared by `smtp`, `submission` and `submissions`): `hostname` (required), the smart host and the rest of delivery (domains, aliases and DKIM keys are in the user registry) |
 
 Each SMTP server needs its own hostname too (`parley.mail.smtp.hostname`,
 `parley.mail.submission.hostname`, `parley.mail.submissions.hostname` in `parley-smtp.properties`).
