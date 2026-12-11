@@ -1,4 +1,4 @@
-# Pre-built Parley 2.0.0 previews: the whole of Parley built from its repositories' release-2.0.0
+# Pre-built Parley 2.0.0 previews: the whole of Parley built from its repositories' master
 # branches (packaging/repos.txt), then packaged on each platform (packaging/README.md):
 #
 #   plain archives    the jars and launchers, for a Java 17 or later already installed
@@ -14,7 +14,7 @@
 # platform) and with the SNAPSHOTs of the Parley modules fsh is built from, which is where
 # parley-launcher gets them: with the secrets CENTRAL_TOKEN_USERNAME and
 # CENTRAL_TOKEN_PASSWORD (a Central Portal user token), and only when every platform was built
-# from the release-2.0.0 branches. The same native files are kept as the run's fsh-natives-PLATFORM
+# from the master branches. The same native files are kept as the run's fsh-natives-PLATFORM
 # artifacts, which fsh's tools/fetch-natives.sh fetches before a release is deployed.
 #
 # The files go on this repository's pre-release v2.0.0-preview, replaced by each run. With the
@@ -24,7 +24,7 @@
 #
 # Run it by hand (Actions > preview > Run workflow), optionally building other branches of some
 # repositories (e.g. "parley-fsh=installers parley-ssh=my-branch"); every night it runs when a
-# release-2.0.0 branch (or this repository) has changed since the last run that built.
+# master branch (or this repository) has changed since the last run that built.
 
 name: preview
 
@@ -309,7 +309,7 @@ jobs:
 
   # fsh's SNAPSHOT, and those of the Parley modules it needs, on Maven Central's snapshot
   # repository, with every platform's native jar in the one deploy (a deploy from one platform would leave the others' out: the launcher takes the
-  # newest build's files). Only what the release-2.0.0 branches built, and only when every
+  # newest build's files). Only what the master branches built, and only when every
   # platform's packaging succeeded.
   snapshot:
     needs: [changes, package]
@@ -438,7 +438,7 @@ jobs:
           set -e
           ls dist
           {
-            echo "Parley 2.0.0, a preview ($LABEL), built from the release-2.0.0 branches:"
+            echo "Parley 2.0.0, a preview ($LABEL), built from the master branches:"
             echo
             sh parley-build/packaging/checkout.sh --heads $BRANCHES | sed 's/^/    /'
             echo
@@ -465,9 +465,9 @@ jobs:
             [ -n "$files" ] || continue
             echo "$repo: $(echo $files | wc -w) files"
             gh release delete v2.0.0-preview --yes --cleanup-tag -R "parley-project/$repo" || true
-            gh release create v2.0.0-preview -R "parley-project/$repo" --prerelease --target release-2.0.0 \
+            gh release create v2.0.0-preview -R "parley-project/$repo" --prerelease --target master \
               --title "2.0.0 preview ($LABEL)" \
-              --notes "A preview of Parley 2.0.0, built from release-2.0.0 ($LABEL). Every file has a .sha256 beside it; nothing is signed or notarized." \
+              --notes "A preview of Parley 2.0.0, built from master ($LABEL). Every file has a .sha256 beside it; nothing is signed or notarized." \
               $(echo "$files" | sed 's:^:dist/:')
           done
 
