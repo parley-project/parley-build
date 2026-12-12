@@ -160,6 +160,17 @@
         <module>../parley-fsh-web</module>
       </modules>
     </profile>
+    <profile>
+      <id>parley-irc</id>
+      <activation>
+        <file>
+          <exists>${project.basedir}/../parley-irc/pom.xml</exists>
+        </file>
+      </activation>
+      <modules>
+        <module>../parley-irc</module>
+      </modules>
+    </profile>
     <!-- The Files viewer for a browser (a jar the web mail plugs in), when its folder is there. The web mail
          needs it, so the profile that builds one builds the other. -->
     <profile>

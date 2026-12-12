@@ -26,6 +26,7 @@ parley-files                  parley-files                  master
 parley-ftp                    parley-ftp                    master
 parley-ssh                    parley-ssh                    master
 parley-nfs                    parley-nfs                    master
+parley-irc                    parley-irc                    master
 parley-mail                   parley-mail                   master
 parley-pop3                   parley-pop3                   master
 parley-imap                   parley-imap                   master
