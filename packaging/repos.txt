@@ -32,6 +32,7 @@ parley-imap                   parley-imap                   master
 parley-smtp                   parley-smtp                   master
 parley-mail-admin             parley-mail-admin             master
 parley-mail-web               parley-mail-web               master
+parley-fsh-web                parley-fsh-web                master
 parley-files-archive          parley-files-archive          master
 parley-files-ftp              parley-files-ftp              master
 parley-files-sftp             parley-files-sftp             master
