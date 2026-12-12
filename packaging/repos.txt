@@ -48,6 +48,7 @@ parley-dap                    parley-dap                    master
 parley-fsh                    parley-fsh                    master
 parley-files-viewer           parley-files-viewer           master
 parley-files-viewer-tui       parley-files-viewer-tui       master
+parley-files-viewer-web       parley-files-viewer-web       master
 parley-fsh-debug              parley-fsh-debug              master
 parley-fsh-dap                parley-fsh-dap                master
 parley-fsh-studio             parley-fsh-studio             master
