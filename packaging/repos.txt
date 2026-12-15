@@ -19,7 +19,8 @@ parley-logging                parley-logging                master
 parley-io                     parley-io                     master
 parley-term                   parley-term                   master
 parley-iam                    parley-iam                    master
-parley-iam-registry-jdbc     parley-iam-registry-jdbc      master
+parley-iam-registry-jdbc      parley-iam-registry-jdbc      master
+parley-iam-registry-caching   parley-iam-registry-caching   master
 parley-net                    parley-net                    master
 parley-dns                    parley-dns                    master
 parley-files                  parley-files                  master

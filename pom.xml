@@ -66,6 +66,7 @@
     <module>../parley-iam</module>
     <!-- The user registry of parley-iam kept in a relational database -->
     <module>../parley-iam-registry-jdbc</module>
+    <module>../parley-iam-registry-caching</module>
     <module>../parley-net</module>
     <module>../parley-dns</module>
 
