@@ -8,4 +8,3 @@ fshstudio                   parley-fsh-studio
 parley-files-viewer         parley-files-viewer
 parley-files-viewer-tui     parley-files-viewer-tui
 parley-ssh                  parley-ssh
-# (parley-servers: this repository's pre-release only; it is six projects' servers)

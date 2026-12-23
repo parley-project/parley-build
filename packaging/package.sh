@@ -15,12 +15,7 @@
 #
 # with a .sha256 beside each file. The applications are described in packaging/apps/*.conf; fsh
 # is packaged by its own scripts (tools/ in fsh), with fshdb: commands only, on macOS a .pkg
-# (/usr/local/lib/parley/fsh, commands in /usr/local/bin). The servers (parley-servers) are a Linux
-# package (.deb, .rpm: /opt/parley/servers, a systemd service for each, not enabled, settings in
-# /etc/parley, run as the account parley), a macOS package (.pkg: /usr/local/lib/parley/servers,
-# a launchd daemon for each, not started) and one plain archive; the mail servers are one service,
-# parley-mail. parley-mail-admin (a war) is a Linux package (.deb, .rpm) that deploys it in the
-# system's Tomcat 10.1, and one plain archive with a script that deploys it in any Tomcat.
+# (/usr/local/lib/parley/fsh, commands in /usr/local/bin).
 #
 # Usage: packaging/package.sh [options] APP...       (APP: a name in packaging/apps, or all)
 #   --version V    the version (default: parley-parent's, without -SNAPSHOT)

@@ -4,7 +4,7 @@
 #   plain archives    the jars and launchers, for a Java 17 or later already installed
 #   installers        each with its own Java runtime: .deb and .rpm (Linux), .dmg or .pkg
 #                     (macOS), .msi (Windows), for fsh (with fshdb: commands only), Fsh Studio, the
-#                     files viewer, pfv and the servers (Linux packages, systemd services)
+#                     files viewer and pfv
 #   native binaries   GraalVM: fsh (with the terminal file browser built in), Fsh Studio and the files
 #                     viewer (Windows is the tested platform for the two window applications;
 #                     their Linux and macOS builds may fail without failing the run)
@@ -164,24 +164,13 @@ jobs:
         working-directory: parley-build/dist
         run: |
           set -e
-          sudo dpkg -i fsh_*.deb parley-files-viewer-tui_*.deb parley-ssh_*.deb parley-servers_*.deb
+          sudo dpkg -i fsh_*.deb parley-files-viewer-tui_*.deb parley-ssh_*.deb
           test "$(/usr/bin/fsh -c 'echo smoke-ok')" = smoke-ok
           # (fsh's package: commands only, fsh and fshdb, nothing in the application menu)
           /usr/bin/fshdb --help 2>&1 | grep -q 'Usage: fshdb'
           test -z "$(dpkg -L fsh | grep -E '/usr/share/applications/|/etc/xdg/menus/')"
           script -qec "pfv --help" /dev/null | grep -q usage
           pssh -V 2>&1 | grep -q 'Parley SSH client'
-          id parley
-          systemctl cat parley-mail.service > /dev/null
-          sudo test -f /etc/parley/jmx/jmxremote.password
-          sudo test -f /etc/parley/parley-mail.properties
-          # (the store's and the queue's own settings; hostname and domains are left for the admin)
-          sudo grep -q '^sharing=host$' /var/lib/parley/mail/.parley-store.properties
-          sudo grep -q '^hostname=$' /var/lib/parley/mail/.smtp-queue/queue.properties
-          # (parley-mail-admin needs Tomcat 10.1, which this Ubuntu doesn't have: its package is only looked at)
-          for f in parley-mail-admin_*.deb; do
-            if [ -f "$f" ]; then dpkg-deb -c "$f" | grep -q parley-mail-admin.war; fi
-          done
 
       # (fsh's package: commands in /usr/local/bin, no application)
       - name: Smoke test (macOS)
