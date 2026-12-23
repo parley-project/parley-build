@@ -221,9 +221,9 @@ packaging/package.sh --types plain fshstudio   # one kind, one application
 packaging/native.sh fsh fshstudio             # native binaries (GraalVM as JAVA_HOME)
 ```
 
-parley-mail-admin is built (and packaged) when its folder is there: `checkout.sh` leaves it out
-when its repository can't be cloned (it is marked `optional` in `repos.txt`), and the aggregator
-builds it with the profile `parley-mail-admin` when `../parley-mail-admin` exists.
+parley-mail-admin is not built: it isn't in `repos.txt` or the aggregator. The `parley-mail-admin`
+application, and `parley-servers` (which takes its mail and DNS launchers from that module's server
+jar), can only be packaged when a built `../parley-mail-admin` is already there.
 
 `--version` and `--label` name the files (`--label preview.20261024` gives `2.0.0-preview.20261024`;
 the Linux packages' versions sort before `2.0.0`'s). The applications are described in `apps/*.conf`,

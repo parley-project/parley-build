@@ -124,19 +124,6 @@
   </modules>
 
   <profiles>
-    <!-- The mail servers' web administration (a war), when its folder is there: its repository may
-         not be one everyone can clone (packaging/checkout.sh leaves it out then) -->
-    <profile>
-      <id>parley-mail-admin</id>
-      <activation>
-        <file>
-          <exists>${project.basedir}/../parley-mail-admin/pom.xml</exists>
-        </file>
-      </activation>
-      <modules>
-        <module>../parley-mail-admin</module>
-      </modules>
-    </profile>
     <!-- The web mail (a war), when its folder is there -->
     <profile>
       <id>parley-mail-web</id>

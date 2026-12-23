@@ -33,7 +33,6 @@ parley-mail                   parley-mail                   master
 parley-pop3                   parley-pop3                   master
 parley-imap                   parley-imap                   master
 parley-smtp                   parley-smtp                   master
-parley-mail-admin             parley-mail-admin             master
 parley-mail-web               parley-mail-web               master
 parley-fsh-web                parley-fsh-web                master
 parley-files-archive          parley-files-archive          master
