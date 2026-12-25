@@ -2,9 +2,9 @@
 #
 # Run the test suite of every Parley / fsh module, in dependency order, and print one table.
 #
-#   run-all-tests.sh                     all 38 modules: mvn clean install, tests included
+#   run-all-tests.sh                     all modules: mvn clean install, tests included
 #   run-all-tests.sh -r /path/to/git     the folder that holds the module folders (default: the folder holding parley-build)
-#   run-all-tests.sh -s                  smoke set only: tests tagged "smoke" (also runs parley-nfs, parley-mqtt and parley-irc)
+#   run-all-tests.sh -s                  smoke set only: tests tagged "smoke"
 #   run-all-tests.sh -f parley-files     start at that module (to carry on after fixing one)
 #   run-all-tests.sh -o parley-core,parley-io    only these, in dependency order
 #                                        (a folder name also matches the modules inside it)
@@ -29,9 +29,12 @@ parley-io parley-term parley-iam parley-files parley-net parley-dns parley-ftp p
 parley-mail parley-pop3 parley-imap parley-smtp parley-files-ftp parley-files-sftp \
 parley-files-sftp-jsch parley-files-sftp-mina parley-files-sftp-parley-ssh parley-files-jdbc \
 parley-credentials-keychain parley-files-swing parley-dap \
-parley-files-viewer-tui/parley-files-viewer-tui parley-fsh \
-parley-files-viewer-tui/parley-files-viewer-tui-lanterna parley-fsh-debug \
-parley-files-viewer parley-fsh-studio parley-fshdb parley-mail-admin parley-bom"
+parley-files-viewer-tui/parley-files-viewer-tui parley-files-archive parley-files-vfs \
+parley-files-viewer-web parley-files-webdav parley-fsh \
+parley-files-viewer-tui/parley-files-viewer-tui-lanterna parley-fsh-debug parley-fsh-dap \
+parley-fsh-studio parley-fshdb parley-fsh-scribe parley-fsh-vi parley-fsh-web parley-irc \
+parley-jdbc-schema parley-iam-registry-jdbc parley-iam-registry-caching parley-mail-web \
+parley-mqtt parley-nfs parley-files-nfs parley-files-viewer parley-server-admin parley-bom"
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 FROM=""
@@ -61,7 +64,6 @@ mkdir -p "$LOGDIR" || exit 2
 # a smoke run takes only the tagged tests; coverage checks cannot pass on so few, so they are off
 if [ $SMOKE -eq 1 ]; then
   EXTRA="-Dgroups=smoke -Djacoco.skip=true $EXTRA"
-  ALL_MODULES="${ALL_MODULES% parley-bom} parley-nfs parley-mqtt parley-irc parley-bom"
 fi
 
 # the modules to run, in order
