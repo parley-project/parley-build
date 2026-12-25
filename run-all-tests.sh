@@ -3,14 +3,15 @@
 # Run the test suite of every Parley / fsh module, in dependency order, and print one table.
 #
 #   run-all-tests.sh                     all 38 modules: mvn clean install, tests included
-#   run-all-tests.sh -r /path/to/git     the folder that holds the module folders (default: this script's folder)
+#   run-all-tests.sh -r /path/to/git     the folder that holds the module folders (default: the folder holding parley-build)
+#   run-all-tests.sh -s                  smoke set only: tests tagged "smoke" (also runs parley-nfs, parley-mqtt and parley-irc)
 #   run-all-tests.sh -f parley-files     start at that module (to carry on after fixing one)
 #   run-all-tests.sh -o parley-core,parley-io    only these, in dependency order
 #                                        (a folder name also matches the modules inside it)
 #   run-all-tests.sh -t                  "mvn clean test" instead of "clean install" (see the note below)
 #   run-all-tests.sh -- -DargLine=...    anything after -- goes to mvn
 #
-# Each module's full output is in LOGDIR/<module>.log (default: ./test-logs; FOLDER_MODULE.log for
+# Each module's full output is in LOGDIR/<module>.log (default: test-logs beside the modules; FOLDER_MODULE.log for
 # FOLDER/MODULE). The exit status is the number of modules that did not pass, so it can gate a
 # release script.
 #
@@ -32,11 +33,12 @@ parley-files-viewer-tui/parley-files-viewer-tui parley-fsh \
 parley-files-viewer-tui/parley-files-viewer-tui-lanterna parley-fsh-debug \
 parley-files-viewer parley-fsh-studio parley-fshdb parley-mail-admin parley-bom"
 
-ROOT=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 FROM=""
 ONLY=""
 GOAL="clean install"
-LOGDIR="$(pwd)/test-logs"
+LOGDIR=""
+SMOKE=0
 EXTRA=""
 
 while [ $# -gt 0 ]; do
@@ -45,14 +47,22 @@ while [ $# -gt 0 ]; do
     -f) FROM="$2"; shift 2 ;;
     -o) ONLY=$(echo "$2" | tr ',' ' '); shift 2 ;;
     -t) GOAL="clean test"; shift ;;
+    -s) SMOKE=1; shift ;;
     -l) LOGDIR="$2"; shift 2 ;;
     --) shift; EXTRA="$*"; break ;;
-    -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
     *) echo "unknown option: $1 (try -h)" >&2; exit 2 ;;
   esac
 done
 
+LOGDIR=${LOGDIR:-$ROOT/test-logs}
 mkdir -p "$LOGDIR" || exit 2
+
+# a smoke run takes only the tagged tests; coverage checks cannot pass on so few, so they are off
+if [ $SMOKE -eq 1 ]; then
+  EXTRA="-Dgroups=smoke -Djacoco.skip=true $EXTRA"
+  ALL_MODULES="${ALL_MODULES% parley-bom} parley-nfs parley-mqtt parley-irc parley-bom"
+fi
 
 # the modules to run, in order
 RUN=""
@@ -119,6 +129,8 @@ for m in $RUN; do
 
   if [ $rc -ne 0 ]; then
     status="BUILD FAILED"
+  elif [ $SMOKE -eq 1 ] && [ $tests -eq 0 ]; then
+    status="ok"
   elif [ $reports -eq 0 ] && [ "$m" != "parley-parent" ] && [ "$m" != "parley-bom" ]; then
     status="NO TESTS RAN"
   elif [ $((fails + errs)) -gt 0 ]; then
