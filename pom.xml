@@ -182,6 +182,17 @@
         <module>../parley-files-viewer-web</module>
       </modules>
     </profile>
+    <profile>
+      <id>parley-users-web</id>
+      <activation>
+        <file>
+          <exists>${project.basedir}/../parley-users-web/pom.xml</exists>
+        </file>
+      </activation>
+      <modules>
+        <module>../parley-users-web</module>
+      </modules>
+    </profile>
     <!-- The web application that installs and runs Parley servers (a war), when its folder is there -->
     <profile>
       <id>parley-server-admin</id>
