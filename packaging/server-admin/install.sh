@@ -120,11 +120,11 @@ install_all() {
 	mkdir -p "$root$(dirname "$lib")" "$root$plugins" "$root$(dirname "$war")" "$root$(dirname "$context")" \
 		"$root$(dirname "$unit")" "$root$(dirname "$cmd")" "$root$conf" "$root/var/lib/parley"
 	# (a whole folder is replaced: two versions of a jar are never on a class path)
-	rm -rf "${root:?}$lib"
+	rm -rf "$root${lib:?}"
 	cp -R "$here/manager/lib" "$root$lib"
 	for p in "$here"/plugins/*/; do
 		n=$(basename "$p")
-		rm -rf "${root:?}$plugins/$n"
+		rm -rf "$root${plugins:?}/${n:?}"
 		cp -R "$here/plugins/$n" "$root$plugins/$n"
 	done
 	chmod -R a+rX,go-w "$root$(dirname "$lib")"
@@ -175,7 +175,7 @@ rollback_all() {
 	local was=no
 	if running parley-manager; then was=yes; service stop parley-manager; fi
 	while read -r path; do
-		rm -rf "${root:?}$path"
+		rm -rf "$root${path:?}"
 		if [ -e "$backup/files$path" ]; then
 			mkdir -p "$root$(dirname "$path")"
 			cp -a "$backup/files$path" "$root$path"
