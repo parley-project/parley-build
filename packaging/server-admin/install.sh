@@ -4,8 +4,8 @@
 #
 #   sudo ./install.sh install        put this build in place, keeping what was there
 #   sudo ./install.sh rollback       put back what the last install replaced
-#   sudo ./install.sh switch         stop the old Parley services and start the server manager
-#   sudo ./install.sh old-services   stop the server manager and start the old services again
+#   sudo ./install.sh switch         stop the old Parley services and web applications, start the manager
+#   sudo ./install.sh old-services   stop the server manager and put the old installation back
 #        ./install.sh status         what is running
 #
 # What "install" puts where:
@@ -18,6 +18,11 @@
 #   /etc/parley/parley-manager.properties              the settings, only when there are none
 # What it replaces is kept in /var/backups/parley-server-admin/TIME. Settings are never replaced.
 # A running manager is restarted, which restarts its servers.
+#
+# Besides the old services, "switch" takes out of Tomcat the old mail admin, webmail and web shell, and
+# takes the old installation's -Dparley.iam.* and -Dparley.mail.* options out of /etc/default/tomcat10:
+# Tomcat's web applications share one Java process, so those would override the new settings file. It
+# restarts Tomcat. "old-services" puts all of it back.
 #
 # Options:
 #   --java PATH   the Java the manager runs with (default: java on PATH)
@@ -56,6 +61,11 @@ backups=/var/backups/parley-server-admin
 # what "switch" turns off: the services and timer of the old installation, and parley-mail-admin
 old_units="parley-mail.service parley-dns.service parley-mqtt.service parley-health.timer"
 old_context=/etc/tomcat10/Catalina/localhost/parley-mail-admin.xml
+# the old webmail and web shell (a context file that names PARLEY_CONF is a new one and is left)
+old_apps="/etc/tomcat10/Catalina/localhost/mail.xml /etc/tomcat10/Catalina/localhost/fsh.xml"
+tomcat_default=/etc/default/tomcat10
+# one Java option of the old installation: -Dparley.iam.NAME=value or -Dparley.mail.NAME=value
+old_option="-Dparley\.(iam|mail)\.[A-Za-z0-9._-]+=('[^']*'|\$\([^)]*\)|[^ \"']*)"
 
 die() { echo "install.sh: $*" >&2; exit 1; }
 
@@ -194,6 +204,77 @@ setting() { # KEY: its value in the manager's settings, or nothing
 	sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$root$conf/parley-manager.properties" | tail -n 1
 }
 
+# true when Tomcat's defaults still give the old installation's options
+has_old_options() {
+	[ -f "$root$tomcat_default" ] && grep -v '^[[:space:]]*#' "$root$tomcat_default" | grep -Eq -- '-Dparley\.(iam|mail)\.'
+}
+
+# take the old installation's web applications and Java options out of Tomcat
+leave_tomcat() {
+	local changed=no
+	if has_old_options; then
+		local edited
+		edited=$(mktemp)
+		sed -E "/^[[:space:]]*#/!s/[[:space:]]*$old_option//g" "$root$tomcat_default" > "$edited"
+		if ! bash -n "$edited" || grep -v '^[[:space:]]*#' "$edited" | grep -Eq -- '-Dparley\.(iam|mail)\.'; then
+			rm -f "$edited"
+			die "can't take the old options out of $tomcat_default: remove -Dparley.iam.* and -Dparley.mail.* from it and run this again"
+		fi
+		[ -e "$root$backups/tomcat10.default" ] || cp -p "$root$tomcat_default" "$root$backups/tomcat10.default"
+		# (written into the file, so its owner and mode stay)
+		cat "$edited" > "$root$tomcat_default"
+		rm -f "$edited"
+		changed=yes
+		echo "  took the old options out of $tomcat_default"
+	fi
+	if [ -e "$root$old_context" ]; then
+		mv "$root$old_context" "$root$backups/parley-mail-admin.xml"
+		changed=yes
+		echo "  took parley-mail-admin out of Tomcat (its files are kept)"
+	fi
+	for app in $old_apps; do
+		if [ -e "$root$app" ] && ! grep -q PARLEY_CONF "$root$app"; then
+			mkdir -p "$root$backups/old-apps"
+			mv "$root$app" "$root$backups/old-apps/"
+			changed=yes
+			echo "  took $(basename "$app" .xml) out of Tomcat (its files are kept)"
+		fi
+	done
+	if [ $changed = yes ] && running tomcat10; then
+		echo "  restarting tomcat10"
+		service restart tomcat10
+	fi
+}
+
+# put them back
+rejoin_tomcat() {
+	local changed=no
+	if [ -e "$root$backups/tomcat10.default" ]; then
+		cat "$root$backups/tomcat10.default" > "$root$tomcat_default"
+		rm -f "$root$backups/tomcat10.default"
+		changed=yes
+		echo "  put the old options back in $tomcat_default"
+	fi
+	if [ -e "$root$backups/parley-mail-admin.xml" ]; then
+		mv "$root$backups/parley-mail-admin.xml" "$root$old_context"
+		changed=yes
+		echo "  put parley-mail-admin back in Tomcat"
+	fi
+	for app in $old_apps; do
+		local kept
+		kept=$root$backups/old-apps/$(basename "$app")
+		if [ -e "$kept" ]; then
+			mv "$kept" "$root$app"
+			changed=yes
+			echo "  put $(basename "$app" .xml) back in Tomcat"
+		fi
+	done
+	if [ $changed = yes ] && running tomcat10; then
+		echo "  restarting tomcat10"
+		service restart tomcat10
+	fi
+}
+
 switch_to_manager() {
 	need_root
 	[ -e "$root$unit" ] || die "run install first"
@@ -201,7 +282,8 @@ switch_to_manager() {
 		[ -n "$(setting "$key")" ] || die "${key//\\/} is empty in $conf/parley-manager.properties"
 	done
 	if [ "$yes" != yes ]; then
-		echo "This stops mail, DNS and MQTT on this server: $old_units, and parley-mail-admin."
+		echo "This stops mail, DNS, FTP and MQTT on this server: $old_units."
+		echo "It takes the old mail admin, webmail and web shell out of Tomcat and restarts Tomcat."
 		echo "Check first that no domain still relies on this server as a name server."
 		printf 'Type yes to go on: '
 		read -r answer
@@ -221,10 +303,7 @@ switch_to_manager() {
 			service disable --now "$u"
 		fi
 	done
-	if [ -e "$root$old_context" ]; then
-		mv "$root$old_context" "$root$backups/parley-mail-admin.xml"
-		echo "  took parley-mail-admin out of Tomcat (its files are kept)"
-	fi
+	leave_tomcat
 	service enable --now parley-manager
 	echo "the server manager runs. If there is no administrator yet:"
 	echo "  sudo -u $user parley-manager add-administrator NAME@DOMAIN"
@@ -238,10 +317,7 @@ switch_back() {
 		while read -r u; do service enable --now "$u"; done < "$state"
 	fi
 	rm -f "$state"
-	if [ -e "$root$backups/parley-mail-admin.xml" ]; then
-		mv "$root$backups/parley-mail-admin.xml" "$root$old_context"
-		echo "  put parley-mail-admin back in Tomcat"
-	fi
+	rejoin_tomcat
 }
 
 status() {

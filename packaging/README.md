@@ -48,11 +48,12 @@ Tomcat 10.1 and a `parley` account):
 tar xzf parley-server-admin-*.tar.gz && cd parley-server-admin-*/
 sudo ./install.sh install        # keeps what it replaces; "rollback" puts it back
 sudo nano /etc/parley/parley-manager.properties     # the first time: data store and user registry
-sudo ./install.sh switch         # stops the old services, starts parley-manager
+sudo ./install.sh switch         # stops the old services and web apps, starts parley-manager
 sudo -u parley parley-manager add-administrator admin@example.com
 ```
 
-`sudo ./install.sh old-services` goes back to the old services. `install.sh --help` says what goes
+`switch` also takes the old installation's webmail, web shell and Java options out of Tomcat, and
+restarts it. `sudo ./install.sh old-services` goes back to the old installation. `install.sh --help` says what goes
 where.
 
 ## Running the scripts
