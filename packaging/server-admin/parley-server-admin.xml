@@ -1,0 +1,3 @@
+<Context docBase="/usr/share/parley-server-admin/parley-server-admin.war">
+	<Parameter name="PARLEY_CONF" value="/etc/parley/parley.properties" override="false"/>
+</Context>

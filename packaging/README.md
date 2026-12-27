@@ -34,7 +34,26 @@ fsh and fshdb are commands, not desktop applications, on every platform. The des
 applications are Fsh Studio and parley-files-viewer, each with its own installer and its own Java
 runtime.
 
-The servers are not packaged here: `parley-server-admin` is to be how they are installed and run.
+The servers are not packaged here: `parley-server-admin` is how they are installed and run
+(below).
+
+## parley-server-admin and the servers
+
+`packaging/server-admin.sh` builds everything from the repositories beside this one into one
+archive: the server manager, a plugin folder for each server or suite (`mail`, `dns`, `ftp`,
+`mqtt`), the web application, checksums and `install.sh`. On the server (Linux, with Java,
+Tomcat 10.1 and a `parley` account):
+
+```sh
+tar xzf parley-server-admin-*.tar.gz && cd parley-server-admin-*/
+sudo ./install.sh install        # keeps what it replaces; "rollback" puts it back
+sudo nano /etc/parley/parley-manager.properties     # the first time: data store and user registry
+sudo ./install.sh switch         # stops the old services, starts parley-manager
+sudo -u parley parley-manager add-administrator admin@example.com
+```
+
+`sudo ./install.sh old-services` goes back to the old services. `install.sh --help` says what goes
+where.
 
 ## Running the scripts
 
