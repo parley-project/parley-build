@@ -64,6 +64,7 @@ old_context=/etc/tomcat10/Catalina/localhost/parley-mail-admin.xml
 # the old webmail and web shell (a context file that names PARLEY_CONF is a new one and is left)
 old_apps="/etc/tomcat10/Catalina/localhost/mail.xml /etc/tomcat10/Catalina/localhost/fsh.xml"
 tomcat_default=/etc/default/tomcat10
+webapps=/var/lib/tomcat10/webapps
 # one Java option of the old installation: -Dparley.iam.NAME=value or -Dparley.mail.NAME=value
 old_option="-Dparley\.(iam|mail)\.[A-Za-z0-9._-]+=('[^']*'|\$\([^)]*\)|[^ \"']*)"
 
@@ -240,10 +241,39 @@ leave_tomcat() {
 			echo "  took $(basename "$app" .xml) out of Tomcat (its files are kept)"
 		fi
 	done
+	# (Tomcat leaves an application's unpacked folder behind, and would go on trying to start it)
+	for app in $old_apps; do
+		local name
+		name=$(basename "$app" .xml)
+		if [ -d "$root$webapps/$name" ] && [ ! -e "$root$webapps/$name.war" ] && [ ! -e "$root$app" ]; then
+			mkdir -p "$root$backups/old-apps/webapps"
+			rm -rf "$root$backups/old-apps/webapps/${name:?}"
+			mv "$root$webapps/$name" "$root$backups/old-apps/webapps/$name"
+			changed=yes
+			echo "  moved the unpacked $name out of $webapps"
+		fi
+	done
 	if [ $changed = yes ] && running tomcat10; then
 		echo "  restarting tomcat10"
 		service restart tomcat10
 	fi
+}
+
+# the settings and the web application are read by different accounts: say which password files the page can't use
+check_password_files() {
+	[ -z "$root" ] && id tomcat > /dev/null 2>&1 || return 0
+	local file path
+	{ grep -v '^[[:space:]]*#' "$conf/parley-manager.properties" | grep -o '@file:[^&[:space:]]*' || true; } | sort -u | while read -r file; do
+		path=${file#@file:}
+		case $path in
+		"~/"*) path=$(getent passwd tomcat | cut -d: -f6)/${path#??} ;;
+		esac
+		if ! runuser -u tomcat -- test -r "$path"; then
+			echo "  WARNING: the web application (account tomcat) can't read $path, named in $conf/parley-manager.properties"
+		elif [ -n "$(find -L "$path" -maxdepth 0 -perm /077)" ]; then
+			echo "  WARNING: Parley refuses $path: only its owner may have access to it"
+		fi
+	done
 }
 
 # put them back
@@ -261,6 +291,11 @@ rejoin_tomcat() {
 		echo "  put parley-mail-admin back in Tomcat"
 	fi
 	for app in $old_apps; do
+		local name
+		name=$(basename "$app" .xml)
+		if [ -d "$root$backups/old-apps/webapps/$name" ] && [ ! -e "$root$webapps/$name" ]; then
+			mv "$root$backups/old-apps/webapps/$name" "$root$webapps/$name"
+		fi
 		local kept
 		kept=$root$backups/old-apps/$(basename "$app")
 		if [ -e "$kept" ]; then
@@ -305,6 +340,7 @@ switch_to_manager() {
 	done
 	leave_tomcat
 	service enable --now parley-manager
+	check_password_files
 	echo "the server manager runs. If there is no administrator yet:"
 	echo "  sudo -u $user parley-manager add-administrator NAME@DOMAIN"
 }
