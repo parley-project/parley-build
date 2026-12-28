@@ -99,6 +99,9 @@
     <!-- File UI components -->
     <module>../parley-files-swing</module>
 
+    <!-- Charts for Swing; Parley SQL is built on it -->
+    <module>../parley-simple-chart</module>
+
     <!-- Debugging: DAP -->
     <module>../parley-dap</module>
 
@@ -118,6 +121,7 @@
     <module>../parley-fshdb</module>
     <module>../parley-fsh-scribe</module>
     <module>../parley-fsh-vi</module>
+    <module>../parley-sql</module>
 
     <!-- The BOM lists the modules above, so it comes last -->
     <module>../parley-bom</module>
