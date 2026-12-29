@@ -28,11 +28,11 @@ ALL_MODULES="parley-parent swing-widgets parley-launcher parley-brand parley-cor
 parley-io parley-term parley-iam parley-files parley-net parley-dns parley-ftp parley-ssh \
 parley-mail parley-pop3 parley-imap parley-smtp parley-files-ftp parley-files-sftp \
 parley-files-sftp-jsch parley-files-sftp-mina parley-files-sftp-parley-ssh parley-files-jdbc \
-parley-credentials-keychain parley-files-swing parley-dap \
+parley-credentials-keychain parley-files-swing parley-simple-chart parley-dap \
 parley-files-viewer-tui/parley-files-viewer-tui parley-files-archive parley-files-vfs \
 parley-files-viewer-web parley-files-webdav parley-fsh \
 parley-files-viewer-tui/parley-files-viewer-tui-lanterna parley-fsh-debug parley-fsh-dap \
-parley-fsh-studio parley-fshdb parley-fsh-scribe parley-fsh-vi parley-fsh-web parley-irc \
+parley-fsh-studio parley-fshdb parley-fsh-scribe parley-fsh-vi parley-sql parley-fsh-web parley-irc \
 parley-jdbc-schema parley-iam-registry-jdbc parley-iam-registry-caching parley-mail-web \
 parley-mqtt parley-nfs parley-files-nfs parley-files-viewer parley-server-admin parley-bom"
 

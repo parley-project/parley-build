@@ -48,6 +48,7 @@ parley-files-nfs              parley-files-nfs              master
 parley-files-vfs              parley-files-vfs              master
 parley-credentials-keychain   parley-credentials-keychain   master
 parley-files-swing            parley-files-swing            master
+parley-simple-chart           parley-simple-chart           master
 parley-dap                    parley-dap                    master
 parley-fsh                    parley-fsh                    master
 parley-files-viewer           parley-files-viewer           master
@@ -59,4 +60,5 @@ parley-fsh-studio             parley-fsh-studio             master
 parley-fshdb                  parley-fshdb                  master
 parley-fsh-scribe             parley-fsh-scribe             master
 parley-fsh-vi                 parley-fsh-vi                 master
+parley-sql                    parley-sql                    master
 parley-bom                    parley-bom                    master
