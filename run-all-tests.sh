@@ -25,7 +25,7 @@
 # FOLDER/MODULE is a module inside a folder, built on its own: parley-files-viewer-tui's browser
 # comes before fsh (fsh builds it in) and its Lanterna plugin after (it uses fsh).
 ALL_MODULES="parley-parent swing-widgets parley-launcher parley-brand parley-core parley-json-api parley-json parley-logging \
-parley-io parley-xml parley-term parley-iam parley-files parley-net parley-dns parley-ftp parley-ssh \
+parley-io parley-term parley-iam parley-files parley-net parley-dns parley-ftp parley-ssh \
 parley-mail parley-pop3 parley-imap parley-smtp parley-files-ftp parley-files-sftp \
 parley-files-sftp-jsch parley-files-sftp-mina parley-files-sftp-parley-ssh parley-files-jdbc \
 parley-credentials-keychain parley-files-swing parley-dap \

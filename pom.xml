@@ -163,17 +163,6 @@
       </modules>
     </profile>
     <profile>
-      <id>parley-xml</id>
-      <activation>
-        <file>
-          <exists>${project.basedir}/../parley-xml/pom.xml</exists>
-        </file>
-      </activation>
-      <modules>
-        <module>../parley-xml</module>
-      </modules>
-    </profile>
-    <profile>
       <id>parley-mqtt</id>
       <activation>
         <file>
