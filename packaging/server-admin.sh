@@ -66,8 +66,8 @@ if [ "$skip" = no ]; then
 fi
 
 admin=$root/parley-server-admin
-war=$admin/target/parley-server-admin.war
-classes=$admin/target/parley-server-admin-classes.jar
+war=$admin/target/admin.war
+classes=$admin/target/admin-classes.jar
 for f in "$war" "$classes"; do
 	[ -f "$f" ] || { echo "server-admin.sh: $f is missing: run without --skip-build" >&2; exit 1; }
 done
@@ -81,10 +81,10 @@ trap 'rm -rf "$work"' EXIT
 top=$work/$name
 mkdir -p "$top/manager/lib" "$top/plugins" "$top/web" "$top/files"
 
-cp "$war" "$top/web/"
+cp "$war" "$top/web/parley-server-admin.war"
 (cd "$work" && mkdir war && cd war && jar xf "$war" WEB-INF/lib)
 cp "$work"/war/WEB-INF/lib/*.jar "$top/manager/lib/"
-cp "$classes" "$top/manager/lib/"
+cp "$classes" "$top/manager/lib/parley-server-admin-classes.jar"
 ls "$top/manager/lib" | grep -q '^mysql-connector' || {
 	echo "server-admin.sh: the war has no database driver: it was built without -Pmysql-store" >&2
 	exit 1

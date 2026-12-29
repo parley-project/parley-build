@@ -53,7 +53,9 @@ user=parley
 lib=/usr/local/lib/parley/manager/lib
 plugins=/usr/local/lib/parley/manager/plugins
 war=/usr/share/parley-server-admin/parley-server-admin.war
-context=/etc/tomcat10/Catalina/localhost/parley-server-admin.xml
+context=/etc/tomcat10/Catalina/localhost/admin.xml
+# the context file of the longer name, /parley-server-admin, which this replaces
+long_context=/etc/tomcat10/Catalina/localhost/parley-server-admin.xml
 unit=/etc/systemd/system/parley-manager.service
 cmd=/usr/local/bin/parley-manager
 conf=/etc/parley
@@ -124,6 +126,7 @@ install_all() {
 	for p in "$here"/plugins/*/; do keep "$plugins/$(basename "$p")"; done
 	keep "$war"
 	keep "$context"
+	keep "$long_context"
 	keep "$unit"
 	keep "$cmd"
 	[ ! -f "$here/BUILD.txt" ] || cp "$here/BUILD.txt" "$backup/replaced-by.txt"
@@ -155,6 +158,15 @@ install_all() {
 		install -m 640 "$here/files/parley-manager.properties" "$root$conf/parley-manager.properties"
 		[ -n "$root" ] || chown "root:$user" "$root$conf/parley-manager.properties"
 		echo "  made $conf/parley-manager.properties: fill it in"
+	fi
+	# (moved, so what a deployer set in it stays; two context files would run the application twice)
+	if [ -e "$root$long_context" ]; then
+		if [ -e "$root$context" ]; then
+			rm -f "$root$long_context"
+		else
+			mv "$root$long_context" "$root$context"
+		fi
+		echo "  the web application is now at /admin, no longer /parley-server-admin"
 	fi
 	if [ ! -e "$root$context" ]; then
 		install -m 644 "$here/files/parley-server-admin.xml" "$root$context"
