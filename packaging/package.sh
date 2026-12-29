@@ -251,11 +251,12 @@ write_readme() { # DIR how
 # DIR use (jdeps), plus what is found only at run time (elliptic curves for SSH, more encodings,
 # every locale, zip file systems, DNS through JNDI, sun.misc for JNA and the terminal libraries, the
 # JMX agent for the servers' remote management: com.sun.management.jmxremote). PARLEY_RUNTIME_MODULES
-# replaces what jdeps finds (java.se: all of Java SE, for plugins that need more than the jars here).
+# replaces what jdeps finds (java.se: all of Java SE, for plugins that need more than the jars here),
+# as does an application's RUNTIME_MODULES.
 # The CDS archive for heaps over 32 GB (classes_nocoops.jsa, 14 MB) is left out, as in fsh's.
 make_runtime() { # DIR
 	local available modules m
-	modules=${PARLEY_RUNTIME_MODULES:-$(runtime_modules "$(dirname "$1")/lib")}
+	modules=${PARLEY_RUNTIME_MODULES:-${RUNTIME_MODULES:-$(runtime_modules "$(dirname "$1")/lib")}}
 	echo "  runtime modules: $modules"
 	available=$("$JAVA_HOME/bin/java$exe" --list-modules | sed 's/@.*//')
 	for m in jdk.crypto.ec jdk.charsets jdk.localedata jdk.zipfs jdk.naming.dns jdk.unsupported jdk.management jdk.management.agent jdk.crypto.cryptoki; do
@@ -1079,7 +1080,7 @@ for app in "${apps[@]}"; do
 		exit 2
 	fi
 	NAME="" TITLE="" DESCRIPTION="" MODULE="" KIND="" LAUNCHERS="" PLATFORM_JARS=no ICON=parley-icon
-	JAVA_OPTIONS="" FSH_PLUGIN="" UPGRADE_UUID="" MAC_NAME="" APP_NAME="" SERVERS="" EXTRA_MODULES="" INSTALLER=""
+	JAVA_OPTIONS="" FSH_PLUGIN="" UPGRADE_UUID="" MAC_NAME="" APP_NAME="" SERVERS="" EXTRA_MODULES="" INSTALLER="" RUNTIME_MODULES=""
 	# shellcheck source=/dev/null
 	. "$conf"
 	echo "== $NAME"

@@ -8,3 +8,4 @@ fshstudio                   parley-fsh-studio
 parley-files-viewer         parley-files-viewer
 parley-files-viewer-tui     parley-files-viewer-tui
 parley-ssh                  parley-ssh
+parley-sql                  parley-sql

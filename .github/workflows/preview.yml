@@ -4,7 +4,7 @@
 #   plain archives    the jars and launchers, for a Java 17 or later already installed
 #   installers        each with its own Java runtime: .deb and .rpm (Linux), .dmg or .pkg
 #                     (macOS), .msi (Windows), for fsh (with fshdb: commands only), Fsh Studio, the
-#                     files viewer and pfv
+#                     files viewer, pfv, pssh and Parley SQL
 #   native binaries   GraalVM: fsh (with the terminal file browser built in), Fsh Studio and the files
 #                     viewer (Windows is the tested platform for the two window applications;
 #                     their Linux and macOS builds may fail without failing the run)

@@ -12,6 +12,7 @@ silicon, Intel) and Windows, and puts the files on the pre-release `v2.0.0-previ
 | parley-files-viewer (Swing) | `parley-files-viewer-V-PLATFORM-ARCH.zip`, `.tar.gz` | `.deb`, `.rpm`, `.dmg`, `.msi` | `parley-files-viewer-V-PLATFORM-ARCH-native.tar.gz` (`.zip`) |
 | parley-files-viewer-tui (`pfv`; fsh has the same browser built in) | `parley-files-viewer-tui-V.zip`, `.tar.gz` | `.deb`, `.rpm`, `.pkg`, `.msi` | (part of fsh, native too) |
 | parley-ssh (`pssh`, the SSH client) | `parley-ssh-V.zip`, `.tar.gz` | `.deb`, `.rpm`, `.pkg`, `.msi` | |
+| Parley SQL (`parley-sql`; Swing) | `parley-sql-V.zip`, `.tar.gz` | `.deb`, `.rpm`, `.dmg`, `.msi` | |
 
 Every file has a `.sha256` beside it. Nothing is signed or notarized. The window applications' plain archives are made on each platform
 (they were when the JavaFX versions were in them, and still are); the others' once, on
@@ -31,8 +32,8 @@ Linux x86-64. The Linux packages' file names have `-` where their versions have 
   entry, and their folder is added to the system's `PATH`.
 
 fsh and fshdb are commands, not desktop applications, on every platform. The desktop
-applications are Fsh Studio and parley-files-viewer, each with its own installer and its own Java
-runtime.
+applications are Fsh Studio, parley-files-viewer and Parley SQL, each with its own installer and its
+own Java runtime. Parley SQL's runtime has all of Java SE, for the JDBC drivers you add.
 
 The servers are not packaged here: `parley-server-admin` is how they are installed and run
 (below).
