@@ -17,6 +17,7 @@ parley-json-api               parley-json-api               master
 parley-json                   parley-json                   master
 parley-logging                parley-logging                master
 parley-io                     parley-io                     master
+parley-xml                    parley-xml                    master  optional
 parley-term                   parley-term                   master
 parley-iam                    parley-iam                    master
 parley-iam-registry-jdbc      parley-iam-registry-jdbc      master
